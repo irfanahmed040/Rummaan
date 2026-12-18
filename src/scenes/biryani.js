@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { Smoke } from '../smoke.js'
 import { Rice } from '../rice.js'
+import { Loose } from '../loose.js'
 
 // One long sticky scene, timed in "beats" (1 beat is roughly 0.75 of a screen of scrolling).
 export function biryani(isPhone) {
@@ -10,6 +11,7 @@ export function biryani(isPhone) {
   const smoke = new Smoke($('.smoke'))
   const back = new Rice($('.rice-back'), { count: isPhone ? 26 : 60 })
   const front = new Rice($('.rice-front'), { count: isPhone ? 12 : 26, near: true })
+  const loose = new Loose($('.h-loose'), { onions: isPhone ? 26 : 34, threads: isPhone ? 20 : 24 })
 
   // ---- loose spices at three depths
   const layer = $('.spices')
@@ -61,10 +63,11 @@ export function biryani(isPhone) {
     .fromTo(sm, { density: 1.3 }, { density: 0.25, duration: 0.7, immediateRender: false }, 3.4)
     .to(front.state, { alpha: 0, duration: 0.5 }, 3.5)
     .to(back.state, { alpha: 0.55, duration: 0.5 }, 3.5)
-    .set('.h-masala,.h-rice,.h-saffron,.h-onion', { opacity: 1 }, 3.5)
+    .set('.h-masala,.h-rice', { opacity: 1 }, 3.5)
+    .set(loose.state, { alpha: 1 }, 3.5)
     .to('.h-mound', { opacity: 0, duration: 0.22 }, 3.52) // the served heap gives way to its separate parts
-    .fromTo('.h-saffron', { scale: 0.5, yPercent: 70 }, { scale: 1, yPercent: 0, duration: 0.9, ease: 'power3.out' }, 3.65)
-    .to('.h-onion', { yPercent: -112, rotation: -5, duration: 1, ease: 'power3.inOut' }, 3.5)
+    .to(loose.state, { onion: 1, duration: 1 }, 3.5)
+    .to(loose.state, { saffron: 1, duration: 1 }, 3.65)
     .to('.h-rice', { yPercent: 24, rotation: 1.5, duration: 1, ease: 'power3.inOut' }, 3.5)
     .to('.h-masala', { yPercent: 118, rotation: -1.5, duration: 1, ease: 'power3.inOut' }, 3.5)
     .to('.h-pot,.h-back', { yPercent: 38, duration: 1, ease: 'power3.inOut' }, 3.5)
@@ -74,18 +77,17 @@ export function biryani(isPhone) {
     tl.fromTo(li, { opacity: 0, x: isPhone ? 0 : i % 2 ? -50 : 50, y: isPhone ? 30 : 0 }, { opacity: 1, x: 0, y: 0, duration: isPhone ? 0.2 : 0.35, ease: 'power2.out' }, at)
     tl.to(li, { opacity: 0, duration: 0.18 }, isPhone ? at + 0.42 : 5.75)
   })
-  // slow float while apart
-  tl.to('.h-saffron', { rotation: 40, duration: 2 }, 4.2)
 
   // 5.9 to 7.6: back together, lid on, everything goes quiet
-    .set('.h-mound', { yPercent: 11, scale: 0.84 }, 5.9)
-    .to('.h-onion', { yPercent: 10, scale: 0.8, rotation: 0, duration: 0.65, ease: 'power3.in' }, 5.9)
+  tl.set('.h-mound', { yPercent: 11, scale: 0.84 }, 5.9)
+    .to(loose.state, { saffron: 0, duration: 0.5 }, 5.9)
+    .to(loose.state, { onion: 0, duration: 0.6 }, 5.95)
     .to('.h-mound', { opacity: 1, duration: 0.14 }, 6.46)
-    .to('.h-saffron', { yPercent: 60, scale: 0.4, duration: 0.6, ease: 'power3.in' }, 5.9)
     .to('.h-rice', { yPercent: 0, rotation: 0, duration: 0.65, ease: 'power3.in' }, 5.9)
     .to('.h-masala', { yPercent: 0, rotation: 0, duration: 0.6, ease: 'power3.in' }, 5.9)
     .to('.h-pot,.h-back', { yPercent: 0, duration: 0.65, ease: 'power3.in' }, 5.9)
-    .set('.h-masala,.h-rice,.h-saffron,.h-onion', { opacity: 0 }, 6.62)
+    .set('.h-masala,.h-rice', { opacity: 0 }, 6.62)
+    .set(loose.state, { alpha: 0 }, 6.62)
     .to(back.state, { alpha: 0, duration: 0.5 }, 5.8)
     .to('.handi-wrap', { scale: 0.92, y: '3vh', duration: 0.7, ease: 'power2.inOut' }, 6.1)
     .fromTo('.h-lid', { yPercent: -150, rotation: -16, opacity: 1 }, { yPercent: 0, rotation: -2.7, opacity: 1, duration: 0.75, ease: 'power3.in', immediateRender: false }, 6.0)
@@ -159,8 +161,8 @@ export function biryani(isPhone) {
       if (r.bottom <= 0) return
       const plateTime = tl.time() > 8.2
       sm.y = plateTime ? (isPhone ? 0.5 : 0.44) : (isPhone ? 0.52 : 0.5)
-      smoke.draw(t); back.draw(t); front.draw(t)
+      smoke.draw(t); back.draw(t); front.draw(t); loose.draw(t)
     },
-    resize() { smoke.resize(); back.resize(); front.resize() },
+    resize() { smoke.resize(); back.resize(); front.resize(); loose.resize() },
   }
 }

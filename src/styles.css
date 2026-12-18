@@ -58,7 +58,7 @@ h2 { font-size: clamp(3rem, 8.6vw, 8.5rem); }
 .loader { position: relative; display: grid; place-items: center; min-height: 46vh; padding: 100px var(--pad) 50px; background: var(--crimson) url('/img/paper.webp') center / cover; }
 .loader svg { width: min(84vw, 620px); filter: drop-shadow(0 3px 2px rgb(60 4 6 / .45)); }
 .night { padding: 12vh var(--pad); display: grid; gap: 8vh; }
-.spices, .rice, .smoke, .ember, .glow, .veil, .h-lid, .h-back, .h-masala, .h-rice, .h-saffron, .h-onion { display: none; }
+.spices, .rice, .smoke, .ember, .glow, .veil, .h-lid, .h-back, .h-masala, .h-rice, .h-loose { display: none; }
 .handi-wrap { width: min(760px, 100%); margin-inline: auto; }
 .handi { position: relative; aspect-ratio: 1500 / 1112; }
 .handi img { position: absolute; left: 0; top: 0; width: 100%; }
@@ -82,7 +82,7 @@ html:not(.motion) .t-chicken::after { content: url('/img/handi-sm.webp'); displa
 .motion .haleem { height: 470vh; height: 470lvh; }
 .motion .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: block; background: var(--night); --hw: min(60vw, 88svh); --hh: calc(var(--hw) * .7413); }
 .motion .night { position: absolute; inset: 0; padding: 0; display: block; background: radial-gradient(90% 70% at 50% 62%, #3a1010 0, #1f0909 45%, var(--night) 80%); }
-.motion :is(.spices, .rice, .smoke, .ember, .glow, .veil, .h-lid, .h-back, .h-masala, .h-rice, .h-saffron, .h-onion) { display: block; }
+.motion :is(.spices, .rice, .smoke, .ember, .glow, .veil, .h-lid, .h-back, .h-masala, .h-rice, .h-loose) { display: block; }
 .motion :is(.rice, .smoke) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .motion .smoke { mix-blend-mode: screen; }
 
@@ -93,10 +93,10 @@ html:not(.motion) .t-chicken::after { content: url('/img/handi-sm.webp'); displa
 .motion .handi img { will-change: transform; }
 .motion .handi .h-masala { left: 14.5%; width: 77%; top: 24%; }
 .motion .handi .h-rice { left: 17%; width: 66%; top: 2%; }
-.motion .handi .h-saffron { left: 36%; width: 28%; top: -15%; }
-.motion .handi .h-onion { left: 33%; width: 34%; top: 0; }
+/* single onion slices and saffron threads, drawn by src/loose.js; same window as VIEW there */
+.motion .handi .h-loose { position: absolute; left: -20%; width: 140%; max-width: none; top: calc(var(--hw) * -.62); height: var(--hw); pointer-events: none; }
 .motion .handi .h-lid { top: -20%; }
-.motion :is(.h-masala, .h-rice, .h-saffron, .h-onion, .h-lid) { opacity: 0; }
+.motion :is(.h-masala, .h-rice, .h-lid) { opacity: 0; }
 
 .motion .copy { position: absolute; margin: 0; will-change: transform, opacity; }
 .motion .copy:not(.c-intro), .motion .layers li { opacity: 0; }
