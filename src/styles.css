@@ -258,14 +258,12 @@ html:not(.motion) .t-chicken::after { content: url('/img/handi-sm.webp'); displa
 .visit { padding: 16vh var(--pad) 14vh; }
 .visit h2 { font-size: clamp(2.9rem, 8.4vw, 8.6rem); margin-bottom: 7vh; }
 .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.6vw, 44px); align-items: end; }
-.branch { position: relative; min-height: min(47vw, 800px); padding: 0 8% 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
+.branch { position: relative; aspect-ratio: 300 / 560; padding: 0 8% 34px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; }
 .arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .arch .door { fill: var(--night-2); }
 .arch .line { fill: none; stroke: var(--saffron); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.branch::before { content: ''; position: absolute; z-index: 1; inset: 22% 4% 30%; background: radial-gradient(closest-side, rgb(240 130 50 / .5), transparent); }
-.branch .food { position: relative; z-index: 2; width: 82%; aspect-ratio: 1.36; object-fit: contain; margin: 50% 0 18px; filter: drop-shadow(0 18px 22px rgb(0 0 0 / .55)); }
-/* this photo carries more empty space around the bowl */
-.branch:last-child .food { width: 106%; margin: 40% 0 2px; }
+.branch .front { position: absolute; inset: 0; }
+.branch .front img { width: 100%; height: 60%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 .where-to { position: relative; z-index: 2; display: grid; justify-items: center; gap: 12px; width: 100%; }
 .branch h3 { font-size: clamp(2rem, 3.3vw, 3.6rem); }
 .branch .btn { margin-top: 6px; }
@@ -295,9 +293,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .c-haleem .ur { font-size: min(15vw, 8.5svh); }
   .motion .c-haleem h2 { font-size: min(13.5vw, 8svh); }
   .branches { grid-template-columns: 1fr; gap: 26px; }
-  .branch { min-height: 0; padding-bottom: 38px; }
-  .branch .food { width: 78%; margin-top: 40%; }
-  .branch:last-child .food { width: 100%; margin-top: 30%; }
+  .branch { padding-bottom: 38px; }
   .branch h3 { font-size: 2.7rem; }
   .motion .c-sealed { top: auto; bottom: 8svh; width: auto; right: var(--pad); }
   .motion .c-open { top: auto; bottom: 10svh; }

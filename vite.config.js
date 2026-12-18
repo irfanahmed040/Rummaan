@@ -39,9 +39,9 @@ const missing = (b) => {
   return m.length ? `<p class="todo">Add ${m.join(', ').replace(/, (\w+)$/, ' and $1')}</p>` : ''
 }
 // one Charminar-style doorway per branch
-const arch = '<svg class="arch" viewBox="0 0 300 470" preserveAspectRatio="none" aria-hidden="true"><path class="door" d="M0 470V196C0 130 34 98 78 76 118 56 142 34 150 2c8 32 32 54 72 74 44 22 78 54 78 120v274Z"/><path class="line" d="M12 458V198C12 138 43 108 85 87 122 68 142 50 150 24c8 26 28 44 65 63 42 21 73 51 73 111v260Z"/></svg>'
-const branchesHtml = () => site.branches.map((b) =>
-  `<li class="branch">${arch}<img class="food" src="/img/${b.img}-sm.webp" alt="" loading="lazy"><div class="where-to"><h3>${esc(b.name)}</h3>${fact(b)}${missing(b)}<a class="btn" href="${esc(mapsLink(b))}" target="_blank" rel="noopener" aria-label="Directions to Rummaan ${esc(b.name)}">Get directions</a></div></li>`).join('')
+const arch = (b, i) => `<svg class="arch" viewBox="0 0 300 560" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="door${i}" clipPathUnits="objectBoundingBox"><path transform="scale(.0033333 .0017857)" d="M0 560V196C0 130 34 98 78 76 118 56 142 34 150 2c8 32 32 54 72 74 44 22 78 54 78 120v364Z"/></clipPath></defs><path class="door" d="M0 560V196C0 130 34 98 78 76 118 56 142 34 150 2c8 32 32 54 72 74 44 22 78 54 78 120v364Z"/></svg><div class="front" style="clip-path:url(#door${i})"><img src="/img/${b.img}.webp" srcset="/img/${b.img}-sm.webp 560w, /img/${b.img}.webp 1000w" sizes="(max-width: 760px) 92vw, 31vw" alt="The front of Rummaan, ${esc(b.name)}" loading="lazy"></div><svg class="arch over" viewBox="0 0 300 560" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M12 548V198C12 138 43 108 85 87 122 68 142 50 150 24c8 26 28 44 65 63 42 21 73 51 73 111v350Z"/></svg>`
+const branchesHtml = () => site.branches.map((b, i) =>
+  `<li class="branch">${arch(b, i)}<div class="where-to"><h3>${esc(b.name)}</h3>${fact(b)}${missing(b)}<a class="btn" href="${esc(mapsLink(b))}" target="_blank" rel="noopener" aria-label="Directions to Rummaan ${esc(b.name)}">Get directions</a></div></li>`).join('')
 
 const parts = {
   badge: () => read('./public/brand/rummaan-badge.svg').replace('role="img" aria-label="Rummaan Hyderabadi Restaurant"', 'aria-hidden="true"'),

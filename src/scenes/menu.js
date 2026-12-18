@@ -27,7 +27,7 @@ export function locations() {
   const doors = gsap.utils.toArray('.branch')
   const st = { trigger: '.branches', start: 'top 88%' }
   gsap.from(doors, { y: 140, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.14, scrollTrigger: st })
-  doors.forEach((d) => gsap.fromTo(d.querySelector('.food'), { scale: 0.8, y: 40 }, { scale: 1, y: -10, ease: 'none', scrollTrigger: { trigger: d, start: 'top bottom', end: 'center center', scrub: 0.35 } }))
+  doors.forEach((d) => gsap.fromTo(d.querySelector('.front img'), { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: d, start: 'top bottom', end: 'center center', scrub: 0.35 } }))
 }
 
 export function muttons() {
