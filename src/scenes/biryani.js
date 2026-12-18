@@ -11,7 +11,7 @@ export function biryani(isPhone) {
   const smoke = new Smoke($('.smoke'))
   const back = new Rice($('.rice-back'), { count: isPhone ? 26 : 60 })
   const front = new Rice($('.rice-front'), { count: isPhone ? 12 : 26, near: true })
-  const loose = new Loose($('.h-loose'), { onions: isPhone ? 26 : 34, threads: isPhone ? 20 : 24 })
+  const loose = new Loose($('.h-loose'), { onions: isPhone ? 26 : 34, threads: isPhone ? 20 : 24, grains: isPhone ? 170 : 260 })
 
   // ---- loose spices at three depths
   const layer = $('.spices')
@@ -63,12 +63,12 @@ export function biryani(isPhone) {
     .fromTo(sm, { density: 1.3 }, { density: 0.25, duration: 0.7, immediateRender: false }, 3.4)
     .to(front.state, { alpha: 0, duration: 0.5 }, 3.5)
     .to(back.state, { alpha: 0.55, duration: 0.5 }, 3.5)
-    .set('.h-masala,.h-rice', { opacity: 1 }, 3.5)
+    .set('.h-masala', { opacity: 1 }, 3.5)
     .set(loose.state, { alpha: 1 }, 3.5)
     .to('.h-mound', { opacity: 0, duration: 0.22 }, 3.52) // the served heap gives way to its separate parts
     .to(loose.state, { onion: 1, duration: 1 }, 3.5)
     .to(loose.state, { saffron: 1, duration: 1 }, 3.65)
-    .to('.h-rice', { yPercent: 24, rotation: 1.5, duration: 1, ease: 'power3.inOut' }, 3.5)
+    .to(loose.state, { rice: 1, duration: 1 }, 3.5)
     .to('.h-masala', { yPercent: 118, rotation: -1.5, duration: 1, ease: 'power3.inOut' }, 3.5)
     .to('.h-pot,.h-back', { yPercent: 38, duration: 1, ease: 'power3.inOut' }, 3.5)
   const lay = [...q('.layers li')]
@@ -83,10 +83,10 @@ export function biryani(isPhone) {
     .to(loose.state, { saffron: 0, duration: 0.5 }, 5.9)
     .to(loose.state, { onion: 0, duration: 0.6 }, 5.95)
     .to('.h-mound', { opacity: 1, duration: 0.14 }, 6.46)
-    .to('.h-rice', { yPercent: 0, rotation: 0, duration: 0.65, ease: 'power3.in' }, 5.9)
+    .to(loose.state, { rice: 0, duration: 0.6 }, 5.95)
     .to('.h-masala', { yPercent: 0, rotation: 0, duration: 0.6, ease: 'power3.in' }, 5.9)
     .to('.h-pot,.h-back', { yPercent: 0, duration: 0.65, ease: 'power3.in' }, 5.9)
-    .set('.h-masala,.h-rice', { opacity: 0 }, 6.62)
+    .set('.h-masala', { opacity: 0 }, 6.62)
     .set(loose.state, { alpha: 0 }, 6.62)
     .to(back.state, { alpha: 0, duration: 0.5 }, 5.8)
     .to('.handi-wrap', { scale: 0.92, y: '3vh', duration: 0.7, ease: 'power2.inOut' }, 6.1)
